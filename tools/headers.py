@@ -181,9 +181,8 @@ def _first_line(data: bytes) -> str:
 
 
 def _tracked_files(repo_root: Path) -> list[str]:
-    # Fixed argv, no shell. S603 is flagged by the older ruff of the pre-commit hook but not by the
-    # project ruff, so RUF100 is silenced for that one code.
-    proc = subprocess.run(  # noqa: S603, RUF100
+    # Fixed argv, no shell.
+    proc = subprocess.run(
         ["git", "ls-files", "-z"],  # noqa: S607
         cwd=repo_root,
         capture_output=True,
