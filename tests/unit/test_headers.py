@@ -472,3 +472,14 @@ def test_missing_ignore_revs_file_is_not_an_error(tmp_path: Path) -> None:
     """Requirement 8.3 applies only when the Ignore_Revs_File exists."""
     root = make_repo(tmp_path, {"a.py": HASH_HEADER + "\nx = 1\n"})
     assert run_check(root) == (0, "", "")
+
+
+# --- Requirement 7.1: the repository itself ---------------------------------------------
+def test_repository_headers() -> None:
+    """Requirement 7.1: `uv run pytest` runs the Header_Check against this repository.
+
+    This test reads the real repository on purpose. It is the enforcement step of the
+    license-headers spec, and the only test in this module that does not use a fixture tree.
+    """
+    code, out, err = run_check(_REPO_ROOT)
+    assert code == 0, f"{out}{err}"
