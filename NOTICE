@@ -4,3 +4,13 @@ Copyright 2026 Always August, LLC
 This product is licensed under the Apache License, Version 2.0 (the "License").
 You may obtain a copy of the License in the accompanying LICENSE file or at
 http://www.apache.org/licenses/LICENSE-2.0
+
+The rule files in tools/semgrep/rules/ are vendored copies of the
+Semgrep registry packs p/security-audit, p/secrets, p/python and p/typescript
+(see tools/semgrep/README.md). They are not part of this product's own work.
+  Component: Semgrep rules (registry packs)
+  Copyright holder: Semgrep, Inc. (the licensor named in the license) and the
+    authors of the individual rules. The rule files carry no copyright line.
+  License: Semgrep Rules License v. 1.0 (https://semgrep.dev/legal/rules-license)
+  License text: licenses/semgrep-rules-license-v1.0.txt
+The Apache License, Version 2.0 does not apply to these files.
