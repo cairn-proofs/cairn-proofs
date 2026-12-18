@@ -130,6 +130,16 @@ The CDK app is **not bootstrapped** by checkout. An operator with appropriate IA
 
 `WORM_Enabled` is hard-coded to `false` in the `cmh-alpha` stack (`cdk/bin/artifact-store.ts`). See [`worm-archive`](openspec/specs/worm-archive/spec.md) for the canonical behavior.
 
+### License headers
+
+Every source file that Always August owns starts with the license header. `uv run pytest` (and so `mise run test`) runs the check through `tests/unit/test_headers.py`. It never runs in a git hook. To check by hand, run `uv run python tools/headers.py`. To insert missing headers, run `uv run python tools/headers.py --fix`.
+
+The commit that inserted the headers (`4659bef`, "Insert the license headers (#112)") is listed in `.git-blame-ignore-revs`. GitHub's blame view reads that file without configuration. For local `git blame`, run this once per clone:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 ## Updating dependencies
 
 `mise run update-deps` refreshes the third-party dependencies of every uv workspace member, the root `dev` group, and the CDK app in one run. It re-resolves `uv.lock` and `cdk/package-lock.json` inside the declared ranges, prints each changed package, and then runs `mise run check`. It needs network access, and it starts only from lockfiles that match `HEAD`.
