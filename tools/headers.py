@@ -3,8 +3,8 @@
 
 `python tools/headers.py` checks every Owned_Source_File that `git ls-files` lists and exits
 non-zero when one lacks the Rendered_Header. `--fix` inserts the header into files that carry
-no copyright or SPDX marker. A file that carries a marker but not the exact header is never
-edited: the tool names it so that a person can reconcile it.
+no Header_Marker. A file that carries a marker but not the exact header is never edited: the
+tool names it so that a person can reconcile it.
 
 The tool is dependency-free (stdlib only). It reads git output and file contents and makes no
 network calls. Run it from the Check_Entry_Point (`uv run pytest`), never from a git hook.
@@ -13,7 +13,7 @@ Scope:
 - `.py` and `.sh` files, and extension-less files that start with `#!`, use `#` comments.
 - `.ts`, `.js`, `.mjs`, `.cjs`, `.go` and `.dfy` files use `//` comments.
 - Files under an Excluded_Path (written by outside tools) are ignored.
-- Files under a Third_Party_Path must not contain the Copyright_Line. The tool never edits them.
+- Files under a Third_Party_Path must not contain the first header line. The tool never edits them.
 - `.git-blame-ignore-revs`, when present, may hold only empty lines, `#` comments and
   40-character lowercase hexadecimal SHAs.
 """
